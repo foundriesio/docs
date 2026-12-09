@@ -33,6 +33,16 @@ However, it does have a couple caveats:
 
  * Devices will not have Foundries.io managed configuration data available until this first connection.
 
+ * Devices appear with their UUID only; the device name given at registration is not sent to your Factory.
+   A device can be renamed later from the web UI, or with :ref:`ref-fioctl`:
+
+   .. code-block:: console
+
+      $ fioctl devices rename -f <factory> -u <device-uuid> <new-device-name>
+
+   Renaming devices in batches may require a custom script.
+   See the `Fioctl® repository`_ for more information.
+
 .. note::
 
    Because devices are created on-the-fly, the backend maintains a deny-list for device UUIDs that get deleted.
@@ -100,6 +110,8 @@ The reference server can create device entries via ``api.foundries.io`` as devic
 
 Additionally, if devices have access to ``ota-lite.foundries.io:8443``, they can download their initial fioconfig data.
 
+Because the reference server registers devices through ``api.foundries.io``, each device appears in your Factory with the device name passed at registration time once it comes online.
+
 Partially Detached ``lmp-device-auto-register`` Configuration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -145,6 +157,8 @@ The registration reference should work out-of-the box for this scenario.
 The operator will need to create a Foundries.io API token with scope ``devices:create``.
 They can take this token and configure the reference server as per the ``README.md``.
 
+.. _Fioctl® repository:
+   https://github.com/foundriesio/fioctl
 .. _reference implementation:
    https://github.com/foundriesio/factory-registration-ref
 .. _README.md:
