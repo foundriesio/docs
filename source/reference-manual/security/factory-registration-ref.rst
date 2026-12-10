@@ -33,10 +33,20 @@ However, it does have a couple caveats:
 
  * Devices will not have Foundries.io managed configuration data available until this first connection.
 
+ * Devices appear with their UUID only; the device name given at registration is not sent to your FoundriesFactory.
+   A device can be renamed later from the web UI, or with :ref:`ref-fioctl`:
+
+   .. code-block:: console
+
+      $ fioctl devices rename -f <factory> -u <device-uuid> <new-device-name>
+
+   Renaming devices in batches may require a custom script.
+   See the `Fioctl® repository`_ for more information.
+
 .. note::
 
    Because devices are created on-the-fly, the backend maintains a deny-list for device UUIDs that get deleted.
-   This can lead to confusion when trying to re-use a denied UUID in a Factory using HSMs.
+   This can lead to confusion when trying to re-use a denied UUID in a FoundriesFactory using HSMs.
    The standard ``lmp-device-register`` flow with the Foundries.io backend will remove the denied device.
    However, in the "fully detached" scenario, you will need to manage the deny list yourself.
    The deny list can be managed with:
@@ -51,7 +61,7 @@ Registering Production Device by Default
 
 After the development cycle, when every device to be registered is a :term:`production device`, it may be good to enable this by default in LmP.
 
-Create or modify the ``lmp-device-register_%.bbappend`` file in the Factory's ``meta-subscriber-overrides``:
+Create or modify the ``lmp-device-register_%.bbappend`` file in the FoundriesFactory's ``meta-subscriber-overrides``:
 
 .. code-block:: console
 
@@ -68,7 +78,7 @@ This is useful when the update plan is to use :ref:`ref-production-targets`.
 Devices can also have :ref:`ug-lmp-device-auto-register` enabled. 
 This is needed in order for a device to automatically run ``lmp-device-register`` on boot.
 
-Copy `lmp-device-auto-register`_ into your Factory's ``meta-subscriber-overrides.git`` production branch as:
+Copy `lmp-device-auto-register`_ into your FoundriesFactory's ``meta-subscriber-overrides.git`` production branch as:
 ``recipes-support/lmp-device-auto-register/lmp-device-auto-register/lmp-device-auto-register``.
 Add the following two environment variables at the top of the file:
 
@@ -99,6 +109,8 @@ However, this time the reference server has access to ``api.foundries.io``.
 The reference server can create device entries via ``api.foundries.io`` as devices are registered.
 
 Additionally, if devices have access to ``ota-lite.foundries.io:8443``, they can download their initial fioconfig data.
+
+Because the reference server registers devices through ``api.foundries.io``, each device appears in your FoundriesFactory with the device name passed at registration time once it comes online.
 
 Partially Detached ``lmp-device-auto-register`` Configuration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -145,6 +157,8 @@ The registration reference should work out-of-the box for this scenario.
 The operator will need to create a Foundries.io API token with scope ``devices:create``.
 They can take this token and configure the reference server as per the ``README.md``.
 
+.. _Fioctl® repository:
+   https://github.com/foundriesio/fioctl
 .. _reference implementation:
    https://github.com/foundriesio/factory-registration-ref
 .. _README.md:
