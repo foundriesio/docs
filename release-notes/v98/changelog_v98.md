@@ -1,0 +1,816 @@
+# Changelog: 97 to 98
+
+This changelog captures all commits across the relevant metalayers that changed between the **97** and **98** LmP releases.
+
+## meta-lmp
+- base: kmeta-linux-lmp-6.6.y: bump to d17827d
+- base: linux-lmp-rt: 6.6: bump to v6.6.164-rt86-rc1
+- base: tpm2-pkcs11: fix object handle collision after delete
+- base: linux-lmp: 6.6: bump to v6.6.164
+- base: lmp-feature-factory: Let garage-sign offer TLS 1.3
+- base: fioconfig: Bump to b1e31a7 cert rotation fixes
+- base: fioconfig: Run extract command in a writable working directory
+- base: fioconfig: Run process in a writable working directory
+- base: fioconfig: Bump to latest version
+- image-license-checker: fix canonical_license namespace change
+
+## bitbake
+- toastergui/views: Replace os.system call with improved parameter handling
+- tests/fetch: Drop github url from testing
+- tests/fetch: Switch to YP mirror repos instead of github
+- tests/fetch: Drop ftp checkstatus test
+- tests/fetch: Swap bitbake github mirror for YP one
+- tests/fetch: Swap github grpc repo for our own small test repo
+- fetch/gitsm: Store the original url data to fix relative gitsm paths
+- fetch2/gcp: treat GatewayTimeout as fetch failure
+- utils: Add NFS EEXISTS/isdir failure workaround
+- README: Add "2.8" subject-prefix to git-send-email suggestion
+- data: fix issue with varflag exclusion
+- tests/fetch: cover checkstatus redirect auth handling
+- fetch2/wget: limit auth on checkstatus redirects
+- fetch2/wget: handle HTTP 308 Permanent Redirect
+- hashserv: validate unihash values
+- hashserv/tests: use valid 64-character unihashes
+- fetch2: Unpack RPMs with --no-absolute-filenames
+- fetch2/git: quote shallow extra ref arguments
+- fetch2: validate striplevel parameter
+- fetch2: validate deb/ipk data member names
+- tests/fetch: Avoid using git protocol in tests
+- fetch/git: Fix leaking of temporary directory
+- fetch2/crate: use CDN for fetching crates
+- runqueue.py: make sure we use bb multiprocessing
+
+## meta-openembedded
+- python3-grpcio: update gRPC repo roots
+- grpc: update gRPC repo roots
+- nss: remove compromised eMudhra certificates
+- php: upgrade 8.2.34 -> 8.2.35
+- nodejs: Security fix for CVE-2026-48937
+- nodejs: Security fix for CVE-2026-48619
+- ntfs-3g-ntfsprogs: fix CVE-2026-40706
+- ntfs-3g-ntfsprogs: fix CVE-2026-42616
+- ntfs-3g-ntfsprogs: fix CVE-2026-42618
+- ntfs-3g-ntfsprogs: fix CVE-2026-46569
+- ntfs-3g-ntfsprogs: fix CVE-2026-46570
+- ntfs-3g-ntfsprogs: fix CVE-2026-46571
+- ntfs-3g-ntfsprogs: fix CVE-2026-46572 and CVE-2026-42617
+- nodejs: Security fix for CVE-2026-48617
+- apache2: upgrade 2.4.68 -> 2.4.69
+- squid: patch CVE-2026-104786
+- squid: patch CVE-2026-61642
+- squid: patch CVE-2026-50012
+- squid: patch CVE-2026-47729
+- squid: patch CVE-2026-32748
+- squid: patch CVE-2026-33515
+- squid: patch CVE-2026-33526
+- hdf5: Fix CVE-2026-17574
+- hdf5: Fix CVE-2026-17573
+- libwebsockets: patch CVE-2026-78161
+- spidev-test: clean the build dir before configure
+- syslog-ng: patch CVE-2026-39879
+- cjson: patch CVE-2026-87933
+- c-ares: patch CVE-2026-69184
+- c-ares: patch CVE-2026-69186
+- ntpsec: add CVE_STATUS for CVE-2016-1548
+- ntp: add CVE-2016-1548 to CVE_STATUS_NTP
+- python3-aiohttp: fix CVE-2026-54273
+- python3-aiohttp: fix CVE-2026-54279
+- python3-aiohttp: fix CVE-2026-54278
+- python3-aiohttp: fix CVE-2026-54277
+- python3-aiohttp: fix CVE-2026-54275
+- python3-aiohttp: fix CVE-2026-54274
+- python3-aiohttp: fix CVE-2026-50269
+- python3-aiohttp: fix CVE-2026-47265
+- python3-aiohttp: fix CVE-2026-34525
+- python3-aiohttp: fix CVE-2026-34520
+- python3-aiohttp: fix CVE-2026-34517
+- python3-aiohttp: fix CVE-2026-34516
+- python3-aiohttp: fix CVE-2026-34519
+- vboxguestdrivers: fix vboxvideo build on kernels lacking drm_fb_helper_alloc_info
+- php: upgrade 8.2.33 -> 8.2.34
+- libwebsockets: fix CVE-2026-19773
+- libwebsockets: update to version 4.3.10
+- postfix: fix build on hosts with Linux 7.x kernel
+- python3-pillow: Security fix for CVE-2026-59204
+- python3-pillow: Security fix for CVE-2026-59198
+- libfastjson: switch git branch from master to main
+- polkit: patch CVE-2026-4897 and CVE-2026-85498
+- recipes: correct homepage
+- msgpack-c: patch CVE-2026-72854
+- rsyslog: Fix CVE-2026-19654
+- python3-pillow: fix CVE-2026-42311
+- hdf5: Fix CVE-2026-17572
+- libssh: Fix CVE-2026-59850
+- libssh: Fix CVE-2026-59848
+- libssh: Fix CVE-2026-59846
+- libssh: Fix CVE-2026-59844
+- libssh: Fix CVE-2026-59843
+- python3-aiohttp: fix CVE-2026-34518
+- python3-aiohttp: fix CVE-2026-34993
+- python3-aiohttp: fix CVE-2026-34513
+- python3-aiohttp: fix CVE-2026-34514
+- python3-aiohttp: fix CVE-2026-22815
+- python3-aiohttp: fix CVE-2025-69223
+- python3-aiohttp: fix CVE-2025-69229
+- python3-aiohttp: fix CVE-2025-69227
+- python3-web3: add CVE_PRODUCT mapping
+- python3-aiohttp: fix CVE-2025-69224
+- python3-aiohttp: ignore CVE-2026-34515
+- python3-cbor2: use exact CVE_PRODUCT mapping
+- python3-httplib2: correct CVE_PRODUCT mapping
+- python3-django: fix CVE-2026-15830
+- python3-django: fix CVE-2026-15337
+- python3-django: fix CVE-2026-15307
+- opensc: fix for CVE-2026-40528
+- python3-cbor2: Fix CVE-2026-26209
+- smarty: extend CVE_PRODUCT
+- rsyslog: add CVE_PRODUCT
+- python3-web3: Fix CVE-2026-40072
+- python3-httplib2: fix CVE-2026-59939
+- python3-simpleeval: Fix CVE-2026-32640
+- python3-ujson: Fix CVE-2026-54911
+- python3-ujson: Fix CVE-2026-44660
+- python3-ujson: Fix CVE-2026-32874
+- python3-ujson: Fix CVE-2026-32875
+- python3-filelock: fix CVE-2026-22701
+- python3-filelock: fix CVE-2025-68146
+- giflib: Fix CVE-2026-26740
+- jsoncpp: upgrade 1.9.5 -> 1.9.7
+- hdf5: Fix CVE-2026-26197
+- hdf5: Fix CVE-2026-26199
+- libssh: fix for CVE-2026-59845, CVE-2026-59847
+- libssh: set status for CVE-2026-59842
+- libssh: set status for CVE-2026-15370
+- python3-twisted: set CVE_PRODUCT
+- python3-httpx: set CVE_PRODUCT
+- net-snmp: add CVE_PRODUCT
+- thrift: fix CVE-2026-58389
+- thrift: fix multiple CVEs
+- jq: fix CVE-2026-44777
+- jq: fix CVE-2026-39956
+- nginx: upgrade 1.26.0 -> 1.26.3
+- nginx: upgrade 1.25.5 -> 1.26.0
+- redis: upgrade 6.2.21 -> 6.2.23
+- redis: upgrade 7.2.12 -> 7.2.15
+- libssh: Remove duplicate CVE_STATUS entry for CVE-2025-14821
+- python3-twisted: Fix CVE-2026-42304
+- python3-pyjwt: Fix CVE-2026-48526
+- python3-pyjwt: Fix CVE-2026-48525
+- python3-pyjwt: Fix CVE-2026-48524
+- python3-pyjwt: Fix CVE-2026-48522
+- python3-flask: fix CVE-2026-27205
+- jq: fix build broken by the CVE-2026-43895 backport
+- tcpdump: add CVE_PRODUCT
+- librelp: add CVE_PRODUCT
+- fuse: Add "fuse:fuse" to CVE_PRODUCT
+- thrift: fix CVE-2026-48144
+- thrift: fix CVE-2026-58023
+- thrift: fix CVE-2026-55971
+- php: upgrade 8.2.32 -> 8.2.33
+- libdbi-perl: Fix CVE-2026-14740
+- libdbi-perl: Fix CVE-2026-14739
+- libdbi-perl: Fix CVE-2026-14380
+- libdbi-perl: Fix CVE-2026-10879
+- libdbi-perl: Fix CVE-2026-9698
+- libuio: fix FILE descriptor leak
+- dnsmasq: Fix CVE-2026-12969
+- dnsmasq: Fix CVE-2026-12725
+- nginx: backport fixes for CVE-2026-42533
+- monocypher: upgrade 4.0.2 -> 4.0.3
+- haveged: upgrade 1.9.22 -> 1.9.23
+- postfix: upgrade 3.8.17 -> 3.8.19
+- apache2: upgrade 2.4.67 -> 2.4.68
+- jq: Fix CVE-2026-54679
+- jq: Fix CVE-2026-49839
+- jq: Fix CVE-2026-47770
+- jq: Fix CVE-2026-43895
+- dnsmasq: fix CVE-2026-4890
+- hostapd: set status for CVE-2026-58374
+- ldns: fix CVE-2026-10846
+- libwebsockets: patch CVE-2026-10650
+- nginx: fix CVE-2026-42055
+- libidn: fix CVE-2026-57053
+- nmap: fix CVE-2026-58058
+- mbedtls: set CVE_STATUS for CVE-2025-66442
+- libyang: Fix CVE-2026-41401 and CVE-2026-44673
+- uutils-coreutils: fix buildpaths QA warning
+- uutils-coreutils: disable stdbuf compilation
+- radvd: fix CVE-2026-48715
+- samba: Fix CVE-2026-4408
+- samba: Fix CVE-2026-3012
+- lldpd: Fix CVE-2026-46433
+- php: upgrade 8.2.31 -> 8.2.32
+- mariadb: upgrade 10.11.16 -> 10.11.18
+- dnsmasq: fix CVE-2026-2291
+- python3-matplotlib: fix build
+- haveged: upgrade 1.9.20 -> 1.9.22
+- haveged: upgrade 1.9.18 -> 1.9.20
+- syslog-ng: update config version to match installed binary
+- nginx: patch CVE-2026-48142
+- jq: Fix CVE-2026-43896
+- jq: Fix CVE-2026-43894
+- jq: Fix CVE-2026-41257
+- jq: Fix CVE-2026-41256
+- jq: Fix CVE-2026-40612
+- strongswan: Fix CVE-2026-35333
+- strongswan: Fix CVE-2026-35332
+- strongswan: Fix CVE-2026-35331
+- strongswan: Fix CVE-2026-35330
+- strongswan: Fix CVE-2026-35329
+- strongswan: Fix CVE-2026-35328
+- nginx: backport fix for CVE-2026-9256
+- python3-tornado: Fix CVE-2026-31958
+- python3-grpcio-tools: set status for CVE-2024-11407
+- python3-grpcio-tools: set status for CVE-2024-7246
+- python3-grpcio-tools: set status for CVE-2026-33186
+- postfix: upgrade 3.8.16 -> 3.8.17
+- python3-supervisor: set CVE_PRODUCT
+- python3-pydantic: set CVE_PRODUCT
+- python3-priority: set CVE_PRODUCT
+- python3-paramiko: set CVE_PRODUCT
+- python3-grpcio: set status for CVE-2026-33186
+- python3-grpcio: Fix CVE-2024-7246
+- libssh: ignore CVE-2025-14821
+- postgresql: upgrade 16.12 -> 16.14
+- python3-backports-zstd: add recipe
+- nginx: patch CVE-2026-42946
+- nginx: patch CVE-2026-42945
+- nginx: patch CVE-2026-42934
+- nginx: patch CVE-2026-40701
+- dnsmasq: Fix CVE-2026-5172
+- dnsmasq: Fix CVE-2026-4893
+- dnsmasq: Fix CVE-2026-4892
+- dnsmasq: Fix CVE-2026-4891
+- nss: Fix CVE-2026-2781
+- dash: fix CVE-2026-31323
+- strongswan: fix for CVE-2026-35334
+- libssh: set status for CVE-2025-14821
+- nanomsg: upgrade 1.2.1 -> 1.2.2
+- postfix: upgrade 3.8.12 -> 3.8.16
+- lcms: patch CVE-2026-42798
+- lcms: patch CVE-2026-41254
+- frr: patch CVE-2026-28532
+- firewalld: upgrade 1.3.2 -> 1.3.4
+- apache2: upgrade 2.4.66 -> 2.4.67
+- exiftool: ignore CVE-2026-7580
+- php: upgrade 8.2.30 -> 8.2.31
+- open-vm-tools: Add entry to CVE_PRODUCT to support the product name
+- onig: Add CVE_PRODUCT to support product name
+- abseil-cpp: Add CVE_PRODUCT to support product name
+- python3-ecdsa: set CVE_PRODUCT
+- python-grpcio(-tools): add grpc:grpc to cve product
+- wireshark: fix for CVE-2025-13946
+- jq: Stick to C17 until next release
+- onig: fix gcc 15 build
+- jq: patch CVE-2026-39979
+- jq: patch CVE-2026-33948
+- jq: patch CVE-2026-33947
+- jq: patch CVE-2026-32316
+- python3-pillow: fix CVE-2026-40192
+- libssh: Fix CVE-2026-0965
+- libssh: patch CVE-2026-0967
+- libssh: patch CVE-2026-0968
+- corosync: patch CVE-2026-35092
+- corosync: patch CVE-2026-35091
+- opensc: patch CVE-2025-66215
+- opensc: patch CVE-2025-66038
+- opensc: patch CVE-2025-66037
+- opensc: patch CVE-2025-49010
+- openjpeg: patch CVE-2026-6192
+- jq: fix CVE-2026-40164
+- nginx: fix CVE-2026-32647
+- krb5: Backport additional fixes to build on clang
+- kernel-hardening-checker: update 0.6.10.2 -> 0.6.17.1
+- python3-tornado: set CVE_PRODUCT
+- hdf5: fix CVE-2025-6857
+- hdf5: fix CVE-2025-2308
+- nginx: set CVE_PRODUCT
+- rocksdb: packageconfig knob for set static library option
+- imagemagick: Fix CVEs
+
+## openembedded-core
+- build-appliance-image: Update to scarthgap head revisions
+- python3-pyasn1: fix CVE-2026-59885
+- python3-pyasn1: fix CVE-2026-30922
+- sstate: Update unpack touch code to be consistent
+- sstate: Update mtime/atime for sig/siginfo files in sstate_checkhashes()
+- at-spi2-core: RDEPENDS on gsettings-desktop-schemas
+- vim: Fix CVE-2026-28417 regressions
+- expat: upgrade 2.6.4 -> 2.8.3, exception security update
+- glibc: Fix CVE-2026-6238
+- time64: enable 64-bit time/file-offset flags for 32-bit nativesdk
+- curl: set CVE_STATUS for CVE-2026-82209
+- curl: Security Fix for CVE-2026-13608
+- python3-cryptography: Fix CVE-2026-69249
+- python3-cryptography: Fix CVE-2026-69248
+- python3-cryptography: Fix CVE-2026-34073
+- rootfs.py: fix run-postinsts removal on multilib images
+- libslirp: patch CVE-2026-9539
+- pseudo: 1.9.10 -> 1.9.11
+- pseudo: Update to 1.9.10
+- pseudo: Add in openat2, exec and linkat fixes
+- ptest-runner: Upgrade 2.5.0 -> 2.5.1
+- ptest-runner: Upgrade 2.4.5.1 -> 2.5.0
+- ptest-runner: upgrade 2.4.5 -> 2.4.5.1
+- python3: skip ptest incompatible with ptest-runner >= 2.5.0
+- spdx30_tasks: Fix SPDX_CUSTOM_ANNOTATION_VARS implementation
+- scripts/install-buildtools: Update to 5.0.20
+- python3-git: fix CVE-2026-42215
+- gcc: Upgrade to GCC 13.5
+- python3-certifi: fix homepage
+- golang: fix homepage
+- libxfont: Fix CVE-2026-56003
+- libxfont: Fix CVE-2026-56002
+- libxfont: Fix CVE-2026-56001
+- improve_kernel_cve_report: fix backported-patch check
+- improve_kernel_cve_report: validate that cve details field exists
+- vim: Fix CVE-2026-52858 regression
+- curl: set CVE_STATUS for CVE-2026-8458
+- gnutls: fix CVE-2026-5419
+- wget: Fix CVE-2026-58470
+- cpio: patch CVE-2026-66484
+- cpio: patch CVE-2026-66485
+- vim: Fix for CVE-2026-73078
+- vim: Fix for CVE-2026-73077
+- vim: Fix for CVE-2026-73074
+- vim: Fix for CVE-2026-73073
+- vim: Fix for CVE-2026-73072
+- perl: Fix CVE-2026-19487
+- python3-pip: Fix CVE-2026-13346
+- python3-mako: correct CVE_PRODUCT mapping
+- gnutls: fix CVE-2026-33845
+- kbd: Fix CVE-2026-72693
+- python3-ply: set status for CVE-2025-56005
+- python3-pip: set CVE_STATUS for CVE-2018-20225
+- testimage: avoid symlinking missing qemu boot log
+- ca-certificates: upgrade 20260601 -> 20260816
+- wireless-regdb: upgrade 2026.05.30 -> 2026.09.03
+- u-boot, u-boot-tools: Fix CVE-2026-46728
+- u-boot: share CVE_PRODUCT with u-boot-tools
+- libarchive: mark CVE-2026-14164 as fixed-version
+- python3-lxml: fix CVE-2026-41066
+- python3-py: set CVE_PRODUCT
+- binutils: fix CVE-2026-4647
+- binutils: fix CVE-2026-3441 and CVE-2026-3442
+- go: Fix CVE-2026-39823
+- python3-pip: Fix CVE-2026-8643
+- openssl: upgrade 3.5.7 -> 3.5.8
+- p11-kit: Fix CVE-2026-18938
+- linux-yocto/6.6: update CVE exclusions (6.6.151)
+- build-appliance-image: Update to scarthgap head revision
+- gnutls: Backport fix for CVE-2026-33846
+- busybox: patch CVE-2024-58251
+- python3-git: fix CVE_PRODUCT
+- libssh2: Fix CVE-2026-58051
+- linux-yocto/6.6: fix tiny build
+- linux-yocto/6.6: update to v6.6.151
+- linux-yocto/6.6: update to v6.6.150
+- python3-mako: Fix CVE-2026-41205
+- ovmf: fix tpm PACKAGECONFIG to use TPM2_ENABLE
+- expat: set CVE_STATUS for CVE-2026-72522
+- python3-git: fix CVE-2026-44244
+- python3-git: fix CVE-2026-44243
+- python3-git: fix CVE-2026-42284
+- python3-pycryptodomex: fix CVE_PRODUCT
+- python3-wheel: fix CVE_PRODUCT
+- python3-pycryptodome: fix CVE_PRODUCT
+- python3-numpy: fix CVE_PRODUCT
+- python3-attrs: fix CVE_PRODUCT
+- python3-dbusmock: fix CVE_PRODUCT
+- python3-click: fix CVE_PRODUCT
+- python3-babel: fix CVE_PRODUCT
+- gnutls: fix for CVE-2026-42011
+- gnutls: fix CVE-2026-42010
+- alsa-lib: patch CVE-2026-56109
+- libevent: set status for CVE-2026-63380
+- libevent: upgrade 2.1.12 -> 2.1.13
+- libevent: merge inherit statements
+- libevent: use libtool to install test binaries
+- libxfont2: Fix CVE-2026-56003
+- libxfont2: Fix CVE-2026-56002
+- libxfont2: Fix CVE-2026-56001
+- util-linux: Fix CVE-2026-3184
+- p11-kit: Fix CVE-2026-13757
+- python3-idna: Fix CVE-2026-45409
+- apt: mark CVE-2011-3374 as not-applicable-config
+- build-appliance-image: Update to scarthgap head revision
+- patch: Fix CVE-2026-56288
+- patch: Fix CVE-2026-56289
+- vim: Security Fix for CVE-2026-57456
+- vim: Security Fix for CVE-2026-59858
+- vim: Security Fix for CVE-2026-59857
+- vim: Security Fix for CVE-2026-59856
+- vim: Security Fix for CVE-2026-57455
+- vim: Security Fix for CVE-2026-57452
+- vim: Security Fix for CVE-2026-55895
+- vim: Security Fix for CVE-2026-55892
+- vim: Security Fix for CVE-2026-55693
+- wget: Fix CVE-2026-58472
+- wget: Fix CVE-2026-58471
+- wget: Fix CVE-2026-58469
+- perl: fix CVE-2025-40909
+- perl: fix CVE-2026-57432
+- perl: fix CVE-2026-13221
+- gnutls: set status for CVE-2026-1584
+- libarchive: patch CVE-2026-5745
+- libarchive: handle CVE-2026-5121
+- systemd: upgrade 255.21 -> 255.22
+- python3: upgrade 3.12.13 -> 3.12.14
+- python3-pyasn1: Fix CVE-2026-59884
+- python3-pyasn1: Fix CVE-2026-59886
+- systemd: Fix CVE-2026-29111
+- glibc: fix CVE-2026-5435
+- socat: fix native build on host with newer glibc
+- build-appliance-image: Update to scarthgap head revision
+- rpcbind: Fix CVE-2026-16277
+- bison: patch CVE-2026-56389
+- bitbake.conf: add TMPDIR to GIT_CEILING_DIRECTORIES
+- curl: fix CVE-2025-10148 backport for websockets on 8.7.1
+- glib-2.0: fix CVE-2026-58015
+- libssh2: fix CVE-2026-58050
+- binutils: fix CVE-2026-18220
+- binutils: fix CVE-2026-15003
+- binutils: fix CVE-2025-8224
+- binutils: fix CVE-2025-1147
+- nghttp2: set status for CVE-2026-58055
+- build-appliance-image: Update to scarthgap head revision
+- build-appliance-image: Update to scarthgap head revision
+- linux-yocto/6.6: update to v6.6.147
+- libsndfile1: patch CVE-2026-37555
+- libssh2: fix CVE-2026-66035
+- libssh2: fix CVE-2026-66034
+- libssh2: fix CVE-2026-66033
+- libssh2: fix CVE-2026-66032
+- curl: fix CVE-2026-4873
+- busybox: patch CVE-2026-38754
+- perf: drop newt from tui build requirements
+- sudo: set CVE_PRODUCT
+- flex: update CVE_PRODUCT
+- shadow: set CVE_PRODUCT
+- xserver-org: update CVE_PRODUCT
+- u-boot: Set CVE_PRODUCT
+- curl: fix CVE-2026-6253
+- curl: fix CVE-2026-5545
+- libssh2: Fix CVE-2025-15661
+- python3-pip: set CVE_PRODUCT
+- python3: fix CVE-2026-7210
+- expat: fix CVE-2026-56132
+- expat: fix CVE-2026-56407
+- expat: fix CVE-2026-56411
+- expat: fix CVE-2026-56409
+- expat: fix CVE-2026-56406
+- expat: fix CVE-2026-56410
+- expat: fix CVE-2026-56405
+- expat: fix CVE-2026-56404
+- expat: fix CVE-2026-56408
+- expat: fix CVE-2026-56403
+- gnutls: fix CVE-2026-3833
+- python3-pyyaml: set CVE_PRODUCT
+- python3-xmltodict: set CVE_PRODUCT
+- python3-certifi: set CVE_PRODUCT
+- python3-idna: set CVE_PRODUCT
+- python3-pyopenssl: set CVE_PRODUCT
+- openssh: set status for CVE-2026-59998
+- cargo-update-recipe-crates: Don't fail for partially empty Cargo.lock
+- curl: add annotation for CVE-2026-10536
+- sqlite3: fix CVE-2026-11822 and CVE-2026-11824
+- vim: Security Fix for CVE-2026-47167
+- vim: Security Fix for CVE-2026-47162
+- vim: Security Fix for CVE-2026-43961
+- vim: Security Fix for CVE-2026-42307
+- vim: Security Fix for CVE-2026-28422
+- python3-setuptools: Fix CVE-2026-59890
+- python3-pyasn1: set CVE_PRODUCT
+- python3-ply: set CVE_PRODUCT
+- python3-cryptography: set CVE_PRODUCT
+- gawk: Fix CVE-2026-40553
+- gawk: Fix CVE-2026-40469
+- gawk: Fix CVE-2026-40468
+- gawk: Fix CVE-2026-40467
+- package.bbclass: hardcode emit_pkgdata to run last
+- libsolv: Fix CVE-2026-9149
+- bzip2: fix 'bzip2 --version > /tmp/aaa 2>&1' hang
+- gzip: Fix CVE-2026-41991
+- glib-2.0: fix CVE-2026-58014
+- glib-2.0: fix CVE-2026-58013
+- glib-2.0: fix CVE-2026-58012
+- glib-2.0: fix CVE-2026-58011
+- glib-2.0: fix CVE-2026-58010
+- libpng: Fix CVE-2026-34757
+- gnutls: fix CVE-2026-42009
+- gnutls: set status for CVE-2026-3832
+- libxpm: fix CVE-2026-4367
+- cups: fix CVE-2026-39316
+- cups: fix CVE-2026-39314
+- cups: fix CVE-2026-34990
+- cups: fix CVE-2026-34979
+- cups: fix CVE-2026-34980
+- cups: fix CVE-2026-34978
+- cups: fix CVE-2026-41079
+- cups: fix CVE-2026-27447
+- openssh: Fix CVE-2026-60000
+- openssh: Fix CVE-2026-60002
+- openssh: Fix CVE-2026-60001
+- openssh: Fix CVE-2026-59995
+- openssh: Fix CVE-2026-59996
+- openssh: Fix CVE-2026-59997
+- openssh: Fix CVE-2026-59999
+- libxml2: Fix CVE-2026-11979
+- linux-yocto/6.6: update CVE exclusions (6.6.144)
+- linux-yocto/6.6: update to v6.6.144
+- linux-yocto/6.6: update to v6.6.143
+- scripts/install-buildtools: Update to 5.0.19
+- glibc-testsuite: Do not generate SPDX
+- binutils: Add CVE-2025-69646 to "CVE:" tag
+- ca-certificates: upgrade 20260223 -> 20260601
+- wireless-regdb: upgrade 2026.03.18 -> 2026.05.30
+- wireless-regdb: upgrade 2026.02.04 -> 2026.03.18
+- xmlto: update SRC_URI
+- glib-2.0: fix CVE-2026-58016
+- vim: Fix for CVE-2026-52858,CVE-2026-52859,CVE-2026-52860
+- openssh: set status for CVE-2026-3497
+- wic: Fix updating fstab for nvme devices
+- python3-urllib3: fix CVE-2026-44431
+- libcap: Fix CVE-2026-4878
+- expat: patch CVE-2026-45186
+- expat: patch CVE-2026-41080
+- tzdata/tzcode-native: upgrade 2026b -> 2026c
+- util-linux: fix CVE-2026-13595
+- gzip: fix CVE-2026-41992
+- rootfs: move tasks using image_list_installed_packages to postuninstall
+- vex: remove obsolete semicolon
+- socat: patch CVE-2026-56123
+- bzip2: Fix CVE-2026-42250
+- python3: fix CVE-2026-9669
+- python3: fix CVE-2026-11972
+- python3: fix CVE-2026-11940
+- python3: skiptest tracemalloc_track_race
+- python3: Simplify ptest exclusion list
+- binutils: fix CVE-2025-69645
+- binutils: fix CVE-2025-69649, and CVE-2025-69652
+- bind: Upgrade 9.18.44 -> 9.18.49
+- glibc: stable 2.39 branch updates
+- create-spdx-image-3.0: correct SSTATE_SKIP_CREATION key for do_create_image_sbom_spdx
+- cve-update: Avoid NFS caching issues
+- libgcrypt: upgrade 1.10.3 -> 1.10.4
+- openssh: CVE-2026-35387 patch also fixes CVE-2026-35414
+- cargo: Fix CVE-2026-5223
+- cargo: Fix CVE-2026-5222
+- qemu: Fix CVE-2026-2243
+- qemu: Fix CVE-2026-0665
+- qemu: Fix CVE-2025-14876
+- binutils: Fix CVE-2026-6846
+- linux-yocto/6.6: update CVE exclusions (6.6.142)
+- curl: fix CVE-2026-6276
+- perl: patch CVE-2026-8376
+- vim: Security fix for CVE-2026-28420 & CVE-2026-46483
+- vim: Fix for CVE-2026-28417, CVE-2026-32249, CVE-2026-45130
+- vim: fix for CVE-2026-28421, CVE-2026-41411 & CVE-2026-44656
+- vim: fix for CVE-2026-34982, CVE-2026-34714 & CVE-2026-35177
+- dhcpcd: patch CVE-2026-56117
+- dhcpcd: patch CVE-2026-56114
+- dhcpcd: patch CVE-2026-56113
+- curl: fix CVE-2026-5773 - wrong reuse of SMB connection
+- sudo: fix pam-wheel sed for sudo 1.9.17p2 sudoers
+- tar: Fix CVE-2026-5704
+- libssh2: fix CVE-2026-55199
+- libssh2: fix CVE-2026-55200
+- build-appliance-image: Update to scarthgap head revisions
+- recipetool: Recognise https://git. as git urls
+- oeqa: Drop /git/ from our urls
+- python3: fix CVE-2026-4224
+- nfs-utils: fix CVE-2025-12801
+- libusb1: fix CVE-2026-23679 and CVE-2026-47104
+- xwayland: Fix CVE-2026-34003
+- xwayland: Fix CVE-2026-34002
+- xwayland: Fix CVE-2026-34001
+- xwayland: Fix CVE-2026-34000
+- xwayland: Fix CVE-2026-33999
+- go: patch CVE-2026-27145
+- libsoup: fix for CVE-2026-2369
+- libsoup: fix for CVE-2025-11021
+- gawk-native: fix gcc-15/C23 compilation issues
+- gawk: trim native build configuration
+- grub/glibc: Bump versions to resolve hashequiv/reproducibility issues
+- gawk: use native gawk when building glibc and grub
+- linux-yocto/6.6: address ltp hang
+- linux-yocto/6.6: genericarm64 fix configuration audit warning
+- lttng-modules: Fix trace_hrtimer_start build failure
+- linux-yocto/6.6: update to v6.6.142
+- linux-yocto/6.6: update to v6.6.141
+- linux-yocto/6.6: update to v6.6.140
+- linux-yocto/6.6: update to v6.6.138
+- linux-yocto/6.6: update to v6.6.137
+- linux-yocto/6.6: update to v6.6.136
+- linux-yocto/6.6: update to v6.6.135
+- linux-yocto/6.6: update to v6.6.134
+- linux-yocto/6.6: update to v6.6.132
+- linux-yocto/6.6: update to v6.6.130
+- linux-yocto/6.6: update to v6.6.129
+- oeqa/runtime/parselogs: update pci BAR ignore for kernel 6.10
+- rust,libstd-rs: set status for CVE-2024-3566
+- go: set status for CVE-2026-39836
+- go-binary-native: set status for CVE-2026-39836
+- apr: Add CVE_PRODUCT to support product name
+- apr-util: Add CVE_PRODUCT to support product name
+- bzip2: set CVE_PRODUCT
+- python3: CVE-2026-3087 not applicable
+- classes/gtk-icon-cache: fix libdir passed to the postrm intercept
+- oeqa/core/runner: stub addDuration in OETestResult
+- gdb: backport a patch to fix static_assert in recent GCC
+- libinput: fix for CVE-2026-50292
+- openssl: upgrade 3.5.6 -> 3.5.7
+- libsolv: fix CVE-2026-9150
+- dpkg: Fix CVE-2026-2219
+- qemu: Fix CVE-2024-6519
+- python3: Fix CVE-2025-13462
+- python3: Fix CVE-2026-6019
+- python3: Fix CVE-2026-4519 and CVE-2026-4786
+- python3: Fix CVE-2026-3644 and CVE-2026-0672
+- binutils: Fix CVE-2025-69644
+- go: fix CVE-2026-32288
+- go: fix CVE-2026-25679
+- go: fix CVE-2025-58183
+- tiff: fix CVE-2026-4775
+- openssh: fix CVE-2026-35386
+- pseudo: Update to version 1.9.8
+- python_setuptools_build_meta: clean the build directory in configure
+- setuptools3: clean the build directory in configure
+- setuptools3_legacy: ensure ${B} is clean
+- xserver-xorg: Fix CVE-2026-34003
+- xserver-xorg: Fix CVE-2026-34002
+- xserver-xorg: Fix CVE-2026-34001
+- xserver-xorg: Fix CVE-2026-34000
+- xserver-xorg: Fix CVE-2026-33999
+- python3: fix CVE-2026-6100
+- python3: fix for CVE-2026-1502
+- libxml-parser-perl: fix for CVE-2006-10003
+- qemu: fix for CVE-2025-11234
+- meta: fix generation of kernel CONFIG_ in SPDX3
+- avahi: Remove a reference to the rejected CVE-2021-36217
+- go 1.22.12: fix CVE-2026-27143, CVE-2026-27144
+- go 1.22.12: fix CVE-2026-27140
+- conf/machine: fix typos in ARM and x86 README files
+- meta/lib/oe/package.py: fix path to kernel sources in save_debugsources_info
+- go: patch CVE-2026-42507
+- go: patch CVE-2026-42504
+- go: patch CVE-2026-42501
+- go: patch CVE-2026-42499
+- go: patch CVE-2026-39826
+- go: patch CVE-2026-39825
+- go: patch CVE-2026-39820
+- go: patch CVE-2026-39819
+- go: patch CVE-2026-39817
+- go: patch CVE-2026-33811
+- go: patch CVE-2026-32289
+- go: patch CVE-2026-32283
+- go: patch CVE-2026-32280
+- go: patch CVE-2026-27142
+- devtool: prevent 'devtool modify -n' from corrupting kernel Git repos
+- util-linux: Fix CVE-2026-27456
+- xz: Fix CVE-2026-34743
+- busybox: Fix CVE-2026-29004
+- libpng: Fix CVE-2026-33416
+- pseudo: Upgrade 1.9.6 -> 1.9.7
+- pseudo: Update 1.9.5 -> 1.9.6
+- pseudo: Upgrade to 1.9.5
+- pseudo: Upgrade to 1.9.4
+- tzdata/tzcode-native: upgrade 2026a -> 2026b
+- linux-yocto/6.6: update CVE exclusions (6.6.127)
+- wic: filemap: use separate fd for SEEK_HOLE probes
+- classes/base: prefer gnu-prefixed HOSTTOOLS
+- scripts/install-buildtools: Update to 5.0.18
+- libarchive: Fix CVE-2026-4424
+- openssh: patch CVE-2026-35388
+- openssh: patch CVE-2026-35387
+- openssh: patch CVE-2026-35385
+- gnupg: upgrade 2.4.8 -> 2.4.9
+- perl: link to the system zlib instead of a vendored copy
+- libexif: fix for CVE-2026-40385, CVE-2026-40386
+- libexif: fix for CVE-2026-32775
+- lz4: Remove a reference to the rejected CVE-2025-62813
+- oeqa: runtime: go: Increase test_go_compile/test_go_module timeout
+- go.bbclass: disable workspaces
+- go.bbclass: change GOTMPDIR to improve reproducibility
+- systemd: update musl specific patch to apply
+- libssh2: fix for CVE-2026-7598
+- python3-requests: backport fix for CVE-2026-25645
+- cargo: set CVE_PRODUCT
+- build-appliance-image: Update to scarthgap head revisions
+- build-appliance-image: Update to scarthgap head revisions
+- glibc: Fix recipe bug that disabled stack protector
+- devtool: Disable gpg signing when setting up source tree repos
+- inetutils: fix for CVE-2026-32772
+- coreutils: set CVE_PRODUCT
+- sudo: fix for CVE-2026-35535
+- vim: fix for CVE-2026-39881
+- libarchive: fix for CVE-2026-4426
+- grub: update search parameter
+- libsoup: fix CVE-2025-32049
+- libsoup: fix CVE-2025-14523
+- systemd: fix for CVE-2026-40226
+- systemd: fix for CVE-2026-40225
+- ghostscript: fix build with gcc-15 on host
+- ghostscript: Pin to C17 std
+- gdk-pixbuf: Fix CVE-2026-5201
+- avahi: Fix CVE-2026-34933
+- apt: Add CVE_PRODUCT to support product name
+- ovmf: fix CVE-2024-38798
+- ovmf: fix CVE-2025-2296
+- u-boot: fix CVE-2025-24857
+- rsync: fix for CVE-2026-41035
+- linux-yocto/6.6: update to v6.6.127
+- linux-yocto/6.6: update to v6.6.126
+- linux-yocto/6.6: update to v6.6.124
+- expat: patch CVE-2026-32778
+- expat: patch CVE-2026-32777
+- expat: patch CVE-2026-32776
+- dbus: gate user-session PACKAGECONFIG on systemd in DISTRO_FEATURES
+- binutils: fix CVE-2025-69648
+- binutils: fix CVE-2025-69647
+- libpng: fix CVE-2026-33636
+- liburcu: upgrade 0.14.0 -> 0.14.2
+- libatomic-ops: upgrade 7.8.2 -> 7.8.4
+- lttng-ust: upgrade 2.13.8 -> 2.13.10
+- sudo: upgrade 1.9.17p1 -> 1.9.17p2
+- license.py: Drop visit_Str from SeenVisitor in selftest
+- selftest/gdbserver: replace shutil.unpack_archive with tarfile extract
+- selftest/minidebuginfo: extract files from tar archive using tarfile module
+- archiver: Don't try to preserve all attributes when copying files
+- lib/oeqa/utils/httpserver: use multiprocessing from bb
+- apt: Fix build with GCC 15
+- db: Pin to use C99 std
+- qemu: backport patches to support python 3.14
+- texinfo: Backport patches for hosts with newer GCC
+- binutils: backport patch to fix build with glibc-2.43 on host
+- elfutils: don't add -Werror to avoid discarded-qualifiers
+- yocto-uninative: Update to 5.1 for glibc 2.43
+- yocto-uninative: Update to 5.0 for needed patchelf updates
+- pseudo: Add fix for glibc 2.43
+- dtc: backport fix for build with glibc-2.43
+- selftest/scripts: Update old git protocol references
+- oeqa/sdk: Default to https git protocol for YP/OE repos
+- meta/files/layers.example.json: switch to https clone URIs
+- oeqa/selftest/git-submodule-test: Default to https git protocol for YP/OE repos
+- scripts: Default to https git protocol for YP/OE repos
+- build-appliance-image: switch SRC_URI to https protocol
+- linux-yocto/6.6: update CVE exclusions (6.6.123)
+- dbus: use ${PN} in pkg_postinst instead of 'dbus'
+- kernel-devsrc: make tools/Build optional
+- ltp: fix epoll_ctl04 failed
+- ovmf: backport a fix for build with gcc-16
+- ca-certificates: upgrade 20250419 -> 20260223
+- spirv-tools: backport a fix for building with gcc-16
+- libxcrypt: Use configure knob to disable warnings as errors
+- libxcrypt: Fix build wrt C23 support
+- libxcrypt: avoid discarded-qualifiers build failure with glibc 2.43
+- gcc: backport a fix for building with gcc-16
+- cmake: backport a fix for gcc-16 on host
+- virglrenderer: Fix build with glibc 2.43+
+- mesa: fix build on host with glibc-2.43
+- base-passwd: upgrade 3.6.3 -> 3.6.8
+- libxml2: Fix CVE-2026-1757
+- gnupg: fix CVE-2026-24882
+- python3-wheel: fix CVE-2026-24049
+- python3-pyasn1: fix CVE-2026-23490
+- gi-docgen: fix CVE-2025-11687
+- openssl: upgrade 3.5.5 -> 3.5.6
+- vim: Fix CVE-2026-28419
+- vim: Fix CVE-2026-28418
+- python3: upgrade 3.12.12 -> 3.12.13
+- linux/generate-cve-exclusions: backport script from master branch
+- nghttp2: Fix CVE-2026-27135
+- unfs3: Fix race issue causing a glibc test hang
+- sqlite3: Fix CVE-2025-70873
+- vim: Fix CVE-2026-33412
+- vim: Fix CVE-2026-26269
+- vim: Fix CVE-2026-25749
+- binutils: mark CVE-2025-69650 and CVE-2025-69651 as disputed
+- busybox: fix for CVE-2026-26157, CVE-2026-26158
+- tcl: skip http11 tests
+- ncurses: fix for CVE-2025-69720
+- curl: patch CVE-2026-3784
+- curl: patch CVE-2026-3783
+- curl: patch CVE-2026-1965
+- libarchive: Fix CVE-2026-4111
+- tzdata/tzcode-native: upgrade 2025c -> 2026a
+- spdx30_tasks: fix condition in create_spdx
+
+## Foundries.io Platform Components: 97 to 98
+
+The following Foundries.io platform components changed between the **97** and **98** LmP releases.
+
+### fioconfig
+- feat(cli): add abort-rotation for stuck certificate rotations
+- fix(rotate): report the real outcome of a rotation
+- fix(rotate): don't restart services when completing the rotation failed
+- fix(rotate): don't resume a rotation whose state file can't be read
+- fix(rotate): turn panics and silent failures into errors
+- fix(daemon): don't let a failed rotation resume block check-in
+- fix(rotate): serialize rotation attempts and protect progressed state
+- contrib: Restart aklite only when its toml changes
+- contrib: Make fioconfig-oneshot fail gracefully for invalid action
+- Merge pull request #81 from EmbeddedAndroid/fix-tls-import-base-path
+- Merge pull request #82 from doanac/update-server-migration
+- handlers: Teach ak toml handler to restart fioconfig
+- transport: resolve import TLS paths against base_path
