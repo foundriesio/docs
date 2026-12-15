@@ -178,6 +178,8 @@ linkcheck_ignore = [
     'https://www.nsa.gov/portals/75/documents/what-we-do/cybersecurity/professional-resources/csi-uefi-lockdown.pdf', # 403 error
     'https://media.defense.gov/2020/Sep/15/2002497594/-1/-1/0/CTR-UEFI-Secure-Boot-Customization-UOO168873-20.PDF', # 403 error but will work for end user
     'https://codeburst.io/mutual-tls-authentication-mtls-de-mystified-11fa2a52e9cf',
+    r'https://git.yoctoproject.org/.*', # 403 error, bot protection
+    r'https://layers.openembedded.org/.*', # 403 error, bot protection
 ]
 # Time in seconds to wait for a response. May result in false errors, but also keeps things from timing out
 linkcheck_timeout = 10
