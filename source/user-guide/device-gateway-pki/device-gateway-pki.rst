@@ -18,7 +18,7 @@ However, the same cryptographic functions can be implemented using `OpenSSL <htt
    The Factory :ref:`Root of Trust <Root-of-Trust>` **can only be set once**; subsequent attempts will fail.
    Other Factory PKI certificates can be updated at any time; having that you own your Factory Root of Trust.
 
-   `Contact customer support <https://www.foundries.io/contact/>`_ if you need your Factory PKI being reset.
+   `Contact Foundries.io <https://www.foundries.io/contact/>`_ if you need your Factory PKI being reset.
    Once you perform a reset, all connected devices will lose their connections.
    These devices will not be able to connect to the Device Gateway until they are re-provisioned with a new Root of Trust.
    In practice this usually means that these devices need to be re-flashed after the Factory PKI reset.
