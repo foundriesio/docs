@@ -23,7 +23,7 @@ It also shows common update problems and how to solve them.
     See release notes under the table of content for things to be aware of when updating to a given release.
 
 .. tip::
-    When facing issues to reproduce these steps, do not hesitate to contact `Foundries.io support <https://www.foundries.io/contact/>`_.
+    When facing issues to reproduce these steps, do not hesitate to `contact Foundries.io <https://www.foundries.io/contact/>`_.
 
 Updating Your Factory
 ~~~~~~~~~~~~~~~~~~~~~
@@ -494,4 +494,4 @@ To fix this, go through the ``layers`` folder to understand the change to the co
 The previous recipe ``linux-lmp-dev-mfgtool.bb`` is now called ``linux-lmp-dev-mfgtool_git.bb``.
 To avoid a build error, the ``meta-subscriber-overrides`` `.bbappend` should now be ``linux-lmp-dev-mfgtool_%.bbappend``.
 
-* Getting through these steps is not an easy task! Do not hesitate to contact `Foundries.io support <https://www.foundries.io/contact/>`_ during your LmP update cycle.
+* Getting through these steps is not an easy task! Do not hesitate to `contact Foundries.io <https://www.foundries.io/contact/>`_ during your LmP update cycle.

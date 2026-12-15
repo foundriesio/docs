@@ -35,7 +35,7 @@ You will find four git repositories:
      Defines your platform and container build job to our continuous integration system which uses the data from ``master`` branch.
      Note that you are prevented from making a commit changing the ``lmp:machines:`` stanza , as well as any changes altering the history (force push is disabled).  
      Factories are created to support specific machines.
-     If you need to alter this behavior after starting a Factory, please open a `support ticket <https://www.foundries.io/contact/>`_.
+     If you need to alter this behavior after starting a Factory, please `contact Foundries.io <https://www.foundries.io/contact/>`_.
 
 Triggering Builds
 ~~~~~~~~~~~~~~~~~
