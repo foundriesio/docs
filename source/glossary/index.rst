@@ -350,7 +350,7 @@ Glossary
 
       Within the Yocto Project, a "meta-bsp" :term:`layer` provides a BSP.
       These generally follow the convention of ``meta-<board-name>``.
-      You can read more about BSP layers in the Yocto Project's `BSP developer guide <https://docs.yoctoproject.org/bsp-guide/bsp.html>`_
+      You can read more about BSP layers in the Yocto Project's `BSP developer guide <https://docs.yoctoproject.org/bsp-manual/bsp.html>`_
 
       * :ref:`Linux Layers Reference Manual, LmP BSP Layers <ref-linux-layers-meta-lmp-bsp-layers>`
 
