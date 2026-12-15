@@ -3,11 +3,6 @@
 Flashing Your Device
 ====================
 
-.. note::
-
-  The initial Factory setup and build is finished very quick.
-  Follow its status with steps listed in :ref:`gs-watch-build` page.
-
 Prerequisites and Pre-Work
 --------------------------
 
