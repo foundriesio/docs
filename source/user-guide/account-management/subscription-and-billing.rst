@@ -43,7 +43,7 @@ From here enter the required information:
 
    Adding new billing details
 
-For using other forms of payment, please `contact us <https://foundriesio.atlassian.net/servicedesk/customer/portal/1/group/1/create/2>`_.
+For using other forms of payment, please `contact us <https://www.foundries.io/contact/>`_.
 
 Payment and Billing
 --------------------

@@ -20,7 +20,7 @@ Benefits of owning your Factory PKI are two-fold:
    The Factory :ref:`Root of Trust <Root-of-Trust>` **can only be set once**; subsequent attempts will fail.
    Other Factory PKI certificates can be updated at any time; provided that you own your Factory Root of Trust.
 
-   `Contact customer support <https://support.foundries.io>`_ if you need your Factory PKI being reset.
+   `Contact customer support <https://www.foundries.io/contact/>`_ if you need your Factory PKI being reset.
    Once a reset was performed, all connected devices will lose their connection.
    These devices will not be able to connect to the Device Gateway until they are re-provisioned with a new Root of Trust.
    In practice this means that these devices need to be re-flashed (after the Factory PKI reset).
@@ -50,7 +50,7 @@ A few important things to note about this command:
  * The "PKI Directory" is important, and should be securely backed up.
 
  * As noted in the warning, it can only be set once.
-   A reset requires contacting `Customer Support <https://support.foundries.io>`_,
+   A reset requires contacting `Customer Support <https://www.foundries.io/contact/>`_,
    and will result in connected devices loosing connection.
 
 After running the above command, you can validate the outcome and view the configured certificates by using the following command:
