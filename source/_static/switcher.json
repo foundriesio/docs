@@ -5,15 +5,15 @@
     "url": "https://docs.foundries.io/dev/"
   },
   {
-    "name": "v97 (stable)",
-    "version": "97",
+    "name": "v98 (stable)",
+    "version": "98",
     "url": "https://docs.foundries.io/latest/",
     "preferred": true
   },
   {
-    "name": "v96",
-    "version": "96",
-    "url": "https://docs.foundries.io/96/"
+    "name": "v97",
+    "version": "97",
+    "url": "https://docs.foundries.io/97/"
   },
   {
     "name": "…older",
