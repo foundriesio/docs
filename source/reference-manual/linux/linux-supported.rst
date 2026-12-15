@@ -8,7 +8,7 @@ The table below shows the corresponding ``MACHINE`` for a device.
 
 .. warning::
    Do not change this value, as it will be declined by the FoundriesFactory™ Platform CI.
-   If needed, please ask a `support engineer <https://support.foundries.io>`_. 
+   If needed, please ask a `support engineer <https://www.foundries.io/contact/>`_. 
 
 
 .. csv-table:: **Supported Boards**

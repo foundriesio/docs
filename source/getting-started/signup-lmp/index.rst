@@ -20,7 +20,7 @@ Your existing Factories, their :term:`Target`\s, and their registered devices re
 .. note::
 
    If you are an existing customer and cannot access your Factory, open a ticket with
-   `Foundries.io support <https://support.foundries.io>`_.
+   `Foundries.io support <https://www.foundries.io/contact/>`_.
 
 Factory Creation
 ================
