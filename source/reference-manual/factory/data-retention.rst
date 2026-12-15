@@ -51,7 +51,7 @@ This is kept on an NFS drive in the customer's CI region.
 This data get pruned periodically, and gets deleted when a Factory is deleted.
 
 .. _sstate cache:
-   https://wiki.yoctoproject.org/wiki/Enable_sstate_cache
+   https://docs.yoctoproject.org/overview-manual/concepts.html#shared-state-cache
 
 api.foundries.io
 ~~~~~~~~~~~~~~~~
