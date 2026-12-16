@@ -1,0 +1,5 @@
+# Extra packages for building the PDF (make simplepdf).
+# Install on top of requirements.txt:
+#   pip install -r requirements.txt -r requirements-pdf.txt
+# WeasyPrint, which sphinx-simplepdf uses, needs the Pango system libraries.
+sphinx-simplepdf==1.7.0
