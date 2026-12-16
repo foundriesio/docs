@@ -10,6 +10,11 @@
     display: block;
 }
 
+/* Justified text spreads words apart in the narrow cards. */
+.sd-card {
+    text-align: left;
+}
+
 /* PDF pages are static, so stack every tab under its label, styled as selected. */
 .sd-tab-set,
 .sd-tab-set > label,
