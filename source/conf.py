@@ -442,3 +442,51 @@ redirects = {
 
 # Enable numref
 numfig = True
+
+# -- Single-page link fix -----------------------------------------------------
+# Sphinx 9 no longer rewrites cross-document links for the single-page
+# builders (singlehtml and simplepdf, the PDF builder), so they come out as
+# "#document-glossary/index#term-Factory". No such anchor exists in the
+# single page, so the links are dead in the browser and in the PDF. Keep only
+# the final anchor, as Sphinx 8's SingleFileHTMLBuilder.fix_refuris did.
+
+def fix_single_page_refuris(app, doctree, docname):
+    if app.builder.name not in ('singlehtml', 'simplepdf'):
+        return
+    from docutils import nodes
+    for ref in doctree.findall(nodes.reference):
+        refuri = ref.get('refuri', '')
+        if refuri.startswith('#') and refuri.count('#') > 1:
+            ref['refuri'] = refuri[refuri.rfind('#'):]
+
+# In the PDF, a :download: link would point to the file in the local build
+# directory. Point it to the copy published with the same release on
+# docs.foundries.io instead (latest/ for dev and local builds).
+
+if mp_version.startswith('git-') or mp_version == 'dev':
+    pdf_downloads_url = 'https://docs.foundries.io/latest/_downloads/'
+else:
+    pdf_downloads_url = 'https://docs.foundries.io/' + mp_version + '/_downloads/'
+
+def link_pdf_downloads(app, doctree, docname):
+    if app.builder.name != 'simplepdf':
+        return
+    from urllib.parse import quote
+    from sphinx import addnodes
+    for ref in doctree.findall(addnodes.download_reference):
+        if 'filename' in ref and 'refuri' not in ref:
+            ref['refuri'] = pdf_downloads_url + quote(ref['filename'])
+
+def configure_pdf_build(app):
+    if app.builder.name != 'simplepdf':
+        return
+    app.add_css_file('css/pdf.css')
+    # HTML builders wrap resized images in a link to the full-size file.
+    # In the PDF that link leads outside the document, so turn it off (the
+    # epub builder does the same).
+    app.builder.html_scaled_image_link = False
+
+def setup(app):
+    app.connect('builder-inited', configure_pdf_build)
+    app.connect('doctree-resolved', fix_single_page_refuris)
+    app.connect('doctree-resolved', link_pdf_downloads)

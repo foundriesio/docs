@@ -1,0 +1,11 @@
+/* Loaded only by the PDF build (simplepdf); see setup() in conf.py.
+ *
+ * WeasyPrint miscalculates the height of sphinx-design cards, which are
+ * flexboxes nested inside flexboxes, so card text spills out of the box and
+ * over the next heading. Keep the row as flex (cards stay side by side) and
+ * lay out each column and card as plain blocks.
+ */
+.sd-row > .sd-col.sd-d-flex-row,
+.sd-card {
+    display: block;
+}

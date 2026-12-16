@@ -8,5 +8,3 @@ sphinx-autobuild
 meilisearch
 sphinx-new-tab-link
 sphinxcontrib-mermaid
-# uncomment when building PDF. May require additional system dependencies.
-#sphinx-simplepdf
