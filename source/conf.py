@@ -345,6 +345,7 @@ redirects = {
      "user-guide/multi-stage-container/multi-stage-container": "../containers-and-docker/multi-stage-container",
      "reference-manual/factory/team-based-access": "../../user-guide/account-management/team-based-access.html",
      "reference-manual/factory/factory-keys": "../../reference-manual/security/factory-keys.html",
+     "reference-manual/factory/container-only-architecture": "factory.html",
      "reference-manual/security/secure-boot": "security.html#secure-boot-hardware-root-of-trust",
      "reference-manual/security/boot-software-updates": "security.html#secure-boot-firmware-updates",
      "reference-manual/security/ota-security": "security.html#secure-over-the-air-updates",
