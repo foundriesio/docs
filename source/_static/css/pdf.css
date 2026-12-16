@@ -9,3 +9,18 @@
 .sd-card {
     display: block;
 }
+
+/* PDF pages are static, so stack every tab under its label, styled as selected. */
+.sd-tab-set,
+.sd-tab-set > label,
+.sd-tab-set > .sd-tab-content {
+    display: block;
+}
+.sd-tab-set > input {
+    display: none;
+}
+.sd-tab-set > label {
+    break-after: avoid;
+    color: var(--sd-color-tabs-label-active);
+    border-color: var(--sd-color-tabs-underline-active);
+}
