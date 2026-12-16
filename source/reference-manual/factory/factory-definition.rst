@@ -132,7 +132,7 @@ lmp:
      .. note::
         
         The CI is configured to decline changes to the ``machines:`` parameter.
-        If needed, `contact Foundries.io <https://www.foundries.io/contact/>`_ to update the machine definition for your Factory.
+        If needed, contact support from your Factory in `app.foundries.io <https://app.foundries.io>`_ to update the machine definition.
 
  image_type:``<lmp_image_type>``
       **Optional:** Set the LmP image type by recipe name.
