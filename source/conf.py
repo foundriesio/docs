@@ -97,6 +97,12 @@ if mp_version.startswith('git-') or mp_version == 'dev':
 else:
     gh_release = 'releases/tag/mp-' + mp_version
 
+# This release's folder on the docs site; local builds use the latest release.
+if mp_version.startswith('git-'):
+    docs_url = 'https://docs.foundries.io/latest/'
+else:
+    docs_url = 'https://docs.foundries.io/' + mp_version + '/'
+
 adobe_analytics_url = os.environ.get('ADOBE_ANALYTICS_URL');
 
 #-- pass vars to template engine's context ------------------------------------
@@ -302,9 +308,6 @@ html_theme_options = {
 # so a file named "default.css" will overwrite the builtin "default.css".
 html_static_path = ['_static']
 
-# Files copied verbatim to the site root (e.g. llms.txt at /llms.txt).
-html_extra_path = ['_extra']
-
 # Add custom CSS files.
 html_css_files = [
     'css/custom.css'
@@ -486,15 +489,7 @@ def fix_single_page_refuris(app, doctree, docname):
             ref['refuri'] = '#' + unique[(doc, ref['refid'])]
             del ref['refid']
 
-# In the PDF, a :download: link would point to the file in the local build
-# directory. Point it to the copy published with the same release on
-# docs.foundries.io instead (latest/ for dev and local builds).
-
-if mp_version.startswith('git-') or mp_version == 'dev':
-    pdf_downloads_url = 'https://docs.foundries.io/latest/_downloads/'
-else:
-    pdf_downloads_url = 'https://docs.foundries.io/' + mp_version + '/_downloads/'
-
+# PDF :download: links point to the copy published with this release.
 def link_pdf_downloads(app, doctree, docname):
     if app.builder.name != 'simplepdf':
         return
@@ -502,7 +497,7 @@ def link_pdf_downloads(app, doctree, docname):
     from sphinx import addnodes
     for ref in doctree.findall(addnodes.download_reference):
         if 'filename' in ref and 'refuri' not in ref:
-            ref['refuri'] = pdf_downloads_url + quote(ref['filename'])
+            ref['refuri'] = docs_url + '_downloads/' + quote(ref['filename'])
 
 def configure_pdf_build(app):
     if app.builder.name != 'simplepdf':
@@ -513,7 +508,17 @@ def configure_pdf_build(app):
     # epub builder does the same).
     app.builder.html_scaled_image_link = False
 
+# llms.txt links to the pages of the release it ships with.
+def write_llms_txt(app, exception):
+    if exception or app.builder.format != 'html':
+        return
+    text = app.builder.templates.render(
+        'llms.txt', {'docs_url': docs_url, 'release': mp_version})
+    with open(os.path.join(app.outdir, 'llms.txt'), 'w') as f:
+        f.write(text + '\n')
+
 def setup(app):
+    app.connect('build-finished', write_llms_txt)
     app.connect('builder-inited', configure_pdf_build)
     app.connect('doctree-resolved', fix_single_page_refuris)
     app.connect('doctree-resolved', link_pdf_downloads)
