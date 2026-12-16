@@ -19,6 +19,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-tags: true  # the latest/ check compares all release tags
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
@@ -59,7 +61,7 @@ jobs:
           echo $BUCKET_CREDS > secret
           echo -e "secret\nY\nosf-prod\nN\n" | gsutil config -e
           gsutil -m rsync -d -r $VERSION gs://docs.foundries.io/$VERSION
-          export LATEST_TAG="$(git tag --sort=-committerdate | head -n 1)"
+          export LATEST_TAG="$(git tag --list 'mp-*' --sort=-v:refname | head -n 1)"
           if [[ $TAG == $LATEST_TAG ]]; then
           gsutil -m rsync -d -r gs://docs.foundries.io/${VERSION} gs://docs.foundries.io/latest
           fi
