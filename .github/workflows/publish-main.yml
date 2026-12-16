@@ -50,12 +50,6 @@ jobs:
           mkdir out
           make MP_UPDATE_VERSION="$VERSION" OUTDIR=out SPHINXBUILD=sphinx-build html
 
-      - name: Zip HTML docs for the GitHub release
-        run: |
-          # Zipped before the next step renames out/html, so it unpacks to html/
-          cd out
-          zip -qr "v${VERSION}_docs.zip" html
-
       - name: prepare docs for upload and publish docs
         run: |
           mv out/html out/$VERSION
@@ -74,11 +68,19 @@ jobs:
         run: |
           make MP_UPDATE_VERSION="$VERSION" OUTDIR=out SPHINXBUILD=sphinx-build simplepdf
 
+      - name: Build offline HTML docs
+        run: |
+          # Offline pages use Sphinx's built-in search and carry no analytics.
+          env -u MEILISEARCH_INDEX_KEY -u MEILISEARCH_SEARCH_KEY \
+              -u MEILISEARCH_HOST_URL -u ADOBE_ANALYTICS_URL \
+            make MP_UPDATE_VERSION="$VERSION" OUTDIR=offline SPHINXBUILD=sphinx-build html
+
       - name: Collect release assets
         run: |
           mkdir release-assets
           cp "out/pdf/simplepdf/FoundriesFactory_${VERSION}.pdf" release-assets/
-          mv "out/v${VERSION}_docs.zip" release-assets/
+          cd offline
+          zip -qr "../release-assets/v${VERSION}_docs.zip" html
 
       - uses: actions/upload-artifact@v7
         with:
