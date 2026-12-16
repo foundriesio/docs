@@ -431,6 +431,7 @@ redirects = {
      "getting-started/arduino-uno-q/index": "../index.html",
      "getting-started/gs-container-only": "index.html",
      "getting-started/signup-container-only/index": "../signup-lmp/index.html",
+     "getting-started/fioup-registration/index": "../index.html",
      "reference-manual/linux/linux-building": "../../user-guide/lmp-customization/linux-building.html",
      "reference-manual/linux/linux-extending": "../../user-guide/lmp-customization/linux-extending.html",
      "reference-manual/qemu/qemu": "../../user-guide/qemu/qemu.html",
