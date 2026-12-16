@@ -21,7 +21,7 @@ Your existing Factories, their :term:`Target`\s, and their registered devices re
 .. note::
 
    If you are an existing customer and cannot access your Factory,
-   `contact Foundries.io <https://www.foundries.io/contact/>`_.
+   write to `contact@foundries.io <mailto:contact@foundries.io>`_.
 
 Factory Creation
 ================

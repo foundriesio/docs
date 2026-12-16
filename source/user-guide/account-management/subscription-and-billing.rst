@@ -43,7 +43,7 @@ From here enter the required information:
 
    Adding new billing details
 
-For using other forms of payment, please `contact us <https://www.foundries.io/contact/>`_.
+For using other forms of payment, contact support from your Factory in `app.foundries.io <https://app.foundries.io>`_.
 
 Payment and Billing
 --------------------
