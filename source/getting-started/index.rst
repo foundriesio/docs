@@ -3,15 +3,13 @@
 Getting Started
 ===============
 
-FoundriesFactory includes two ways of getting started.
-Most people, such as :ref:`gs-arduino-uno-q` users, will be using a container-only Factory and can follow the steps outlined in the :ref:`ref-gs-container-only` guide.
-Other users will be creating a Factory based on the Linux microPlatform and call follow the steps outlined in the :ref:`ref-gs-lmp` guide.
+Factories based on the Linux microPlatform can follow the steps outlined in the :ref:`ref-gs-lmp` guide.
+Devices in an existing container-only Factory are registered with Fioup, as described in :ref:`gs-register-fioup`.
 
 .. toctree::
    :maxdepth: 1
 
-   arduino-uno-q/index
-   gs-container-only
    gs-lmp
+   fioup-registration/index
    install-fioctl/index
    building-deploying-app/index
