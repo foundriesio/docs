@@ -259,7 +259,7 @@ html_theme_options = {
     'navbar_center': ['navbar-nav',],
     'navbar_persistent': [],
     'navbar_end': ['version-switcher', 'theme-switcher', 'navbar-icon-links'],
-    'secondary_sidebar_items': ['page-toc', 'book-demo'],
+    'secondary_sidebar_items': ['page-toc'],
     'show_prev_next': False, # turn off default theme
     'article_footer_items': ['prev-next'],
     'content_footer_items': [],
