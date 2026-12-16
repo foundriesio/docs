@@ -4,6 +4,8 @@ on: [pull_request]
 jobs:
   vale:
     name: runner / vale
+    # main's changes were linted in their own PRs
+    if: ${{ !(github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'main') }}
     runs-on: ubuntu-latest
     steps:
       - name: Install docutils
