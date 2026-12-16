@@ -8,7 +8,7 @@ jobs:
     name: publish docs/stable
     runs-on: ubuntu-latest
     permissions:
-      contents: write  # attach the PDF and HTML zip to the release
+      contents: read
     env:
       MEILISEARCH_INDEX_KEY: ${{ secrets.MEILISEARCH_INDEX_KEY }}
       MEILISEARCH_SEARCH_KEY: ${{ secrets.MEILISEARCH_SEARCH_KEY }}
@@ -74,11 +74,36 @@ jobs:
         run: |
           make MP_UPDATE_VERSION="$VERSION" OUTDIR=out SPHINXBUILD=sphinx-build simplepdf
 
-      - name: Attach PDF and HTML zip to the GitHub release
+      - name: Collect release assets
+        run: |
+          mkdir release-assets
+          cp "out/pdf/simplepdf/FoundriesFactory_${VERSION}.pdf" release-assets/
+          mv "out/v${VERSION}_docs.zip" release-assets/
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-assets
+          path: release-assets/
+          if-no-files-found: error
+          retention-days: 7
+
+  attach-release-assets:
+    name: attach PDF and HTML zip to the release
+    needs: publish-stable
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write  # upload release assets
+    env:
+      TAG: ${{ github.ref_name }}
+
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-assets
+          path: release-assets
+
+      - name: Attach to the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release upload "$TAG" \
-            "out/pdf/simplepdf/FoundriesFactory_${VERSION}.pdf" \
-            "out/v${VERSION}_docs.zip" \
-            --clobber --repo "$GITHUB_REPOSITORY"
+          gh release upload "$TAG" release-assets/* --clobber --repo "$GITHUB_REPOSITORY"
