@@ -43,10 +43,7 @@ Prerequisites
 
 - Completed the ``Getting Started`` section.
 - Completed the :ref:`tutorial-creating-first-target` tutorial.
-- Registered a device using the appropriate method below:
-
-  - :ref:`gs-register-fioup`, for **Container-Only** Factories, or
-  - :ref:`gs-flash-device` and :ref:`gs-register`, for **LmP** Factories.
+- Registered a device, following :ref:`gs-flash-device` and :ref:`gs-register`.
 
 Instructions
 ------------

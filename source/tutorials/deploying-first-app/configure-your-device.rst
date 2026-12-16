@@ -5,10 +5,7 @@ Your device should be registered to your Factory.
 
 .. tip::
 
-   You can register your device following:
-
-   - :ref:`gs-register-fioup`, for **Container-Only** Factories, or
-   - :ref:`gs-register`, for **LmP** Factories
+   You can register your device following :ref:`gs-register`.
 
 Once registered, two services start to communicate with a Factory: ``aktualizr-lite`` and ``fioconfig``.
 

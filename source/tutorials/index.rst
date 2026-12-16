@@ -7,7 +7,7 @@ The following tutorials will help familiarize you with the workflow for your Fac
 As the concepts build upon others, follow them sequentially.
 
 .. important::
-   The tutorials assume you have followed the ``Getting Started`` section and that you have a registered device for either a :ref:`Container-Only Factory <gs-register-fioup>` or an :ref:`LmP Factory <gs-register>`.
+   The tutorials assume you have followed the ``Getting Started`` section and that you have a :ref:`registered device <gs-register>`.
 
    Make sure you have ``git`` and :ref:`Fioctl <gs-install-fioctl>` installed on your host machine.
 
