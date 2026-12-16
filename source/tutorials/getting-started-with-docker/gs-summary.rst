@@ -11,6 +11,6 @@ The FoundriesFactory™ Platform CI will build and deploy this app as a **Target
   If you followed this tutorial before registering your device,
   return to the ``Getting Started`` section and complete the following:
 
-  - :ref:`gs-register-fioup`, for **Arduino UNO Q** and **Container-Only** Factories, or
+  - :ref:`gs-register-fioup`, for **Container-Only** Factories, or
   - :ref:`gs-flash-device` and :ref:`gs-register`, for **LmP** Factories.
 

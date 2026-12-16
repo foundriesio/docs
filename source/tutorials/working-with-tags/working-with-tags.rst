@@ -45,7 +45,7 @@ Prerequisites
 - Completed the :ref:`tutorial-creating-first-target` tutorial.
 - Registered a device using the appropriate method below:
 
-  - :ref:`gs-register-fioup`, for **Arduino UNO Q** and **Container-Only** Factories, or
+  - :ref:`gs-register-fioup`, for **Container-Only** Factories, or
   - :ref:`gs-flash-device` and :ref:`gs-register`, for **LmP** Factories.
 
 Instructions

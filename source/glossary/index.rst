@@ -23,7 +23,7 @@ Glossary
      A Factory produces :term:`Target`\s.
      
      * :ref:`Account Management, Factory <account-management>`
-     * :ref:`Accessing, Factory <gs-signup>` and :ref:`Accessing, container-only Factory <gs-signup-co>`
+     * :ref:`Accessing, Factory <gs-signup>`
      * :ref:`Git repositories, Factory <ref-factory-sources>`
    
    Fioctl
