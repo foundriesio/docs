@@ -27,9 +27,11 @@ This will set up the necessary environment for sphinx packages and place them he
 ```bash
 
 $ sudo apt-get install graphviz python3 python3-virtualenv
+$ sudo apt-get install libpango-1.0-0 libpangoft2-1.0-0  # needed only to build the PDF
 $ virtualenv -p /usr/bin/python3 venv
 $ . ./venv/bin/activate
 $ pip install -r requirements.txt
+$ pip install -r requirements-pdf.txt  # needed only to build the PDF
 
 ```
 
@@ -54,6 +56,24 @@ documentation.
 
 Alternatively, you can run `sphinx-autobuild source build` which will start a server at `http://127.0.0.1:8000/index.html`,
 and will rebuild the docs whenever a change is detected.
+
+### Building a PDF
+
+PDFs are built with [sphinx-simplepdf](https://sphinx-simplepdf.readthedocs.io/), which renders with WeasyPrint.
+The PDF packages are listed separately in `requirements-pdf.txt`, and WeasyPrint needs the Pango libraries.
+Both are installed by the lines marked for the PDF in [Using a Virtual Environment to Provide Requirements](#using-a-virtual-environment-to-provide-requirements).
+
+From the top directory, run:
+
+```bash
+
+$ make simplepdf
+
+```
+
+The PDF is written to `build/pdf/simplepdf/FoundriesFactory_<version>.pdf`.
+To set the version in the filename and title, set `MP_UPDATE_VERSION`, for example `make MP_UPDATE_VERSION=97 simplepdf`.
+Without it, the version comes from `git describe`.
 
 ## Contributing
 
