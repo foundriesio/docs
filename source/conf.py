@@ -252,7 +252,7 @@ html_theme_options = {
         'image_light': '_static/logo-light.png',
         'image_dark': '_static/logo-dark.png',
         },
-    'logo_link': 'https://cta-eu1.hubspot.com/web-interactives/public/v1/track/redirect?encryptedPayload=AVxigLJoSaECsY7AgSp8%2B%2FzAJj9MjRdktrFWem7ZiLYUuwu9Ps5ktV52C%2Fp4Nxue86Go1wQ8PAPPjmbHy5hgIFaiHKCuH8%2BKOg1V2VD010z%2BH2jGMmM%3D&webInteractiveContentId=113594058467&portalId=26493592',
+    'logo_link': 'https://www.foundries.io/',
     'collapse_navigation': False,
     'show_nav_level': 0,
     'navbar_start': ['navbar-logo','docsearch',],

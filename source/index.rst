@@ -22,7 +22,7 @@ Documentation Overview
      :link-type: ref
      :link-alt: getting started
      
-     Create your Factory, learn how to interact with it, and deploy an App
+     Access your Factory, learn how to interact with it, and deploy an App
 
   .. grid-item-card:: Tutorials
      :link: tutorials
@@ -99,4 +99,4 @@ Documentation Overview
 
    Release Notes <https://github.com/foundriesio/docs/blob/main/release-notes/>
 
-.. _FoundriesFactory: https://cta-eu1.hubspot.com/web-interactives/public/v1/track/click?encryptedPayload=AVxigLLK0Z66%2FNiNKYD21fVW3XrygFqp0o1etaHiD9RRRp2Q67fr5UptBRX2EeK27YBKm2AP3Quj3YsTFf4zR04TkEyHZ9HoZzR1PlolICwWI0wh8tx3uq0OhDVQ5mrQQPJLnluzDkxhbbz%2Fhkmjf6JbAvCy0CGNeEVjHgcDLbFVswhaQQ%3D%3D&portalId=26493592
+.. _FoundriesFactory: https://www.foundries.io/
