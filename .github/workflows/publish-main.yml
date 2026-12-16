@@ -7,6 +7,8 @@ jobs:
   publish-stable:
     name: publish docs/stable
     runs-on: ubuntu-latest
+    permissions:
+      contents: write  # attach the PDF and HTML zip to the release
     env:
       MEILISEARCH_INDEX_KEY: ${{ secrets.MEILISEARCH_INDEX_KEY }}
       MEILISEARCH_SEARCH_KEY: ${{ secrets.MEILISEARCH_SEARCH_KEY }}
@@ -24,10 +26,11 @@ jobs:
       - name: install dependencies
         run: |
           sudo apt update -y
-          sudo apt-get install -y graphviz fonts-freefont-ttf
+          sudo apt-get install -y graphviz fonts-freefont-ttf libpango-1.0-0 libpangoft2-1.0-0
           pip3 install -U pip
           pip3 install -U gsutil==5.27 'pyOpenSSL<24.3.0'
           pip3 install --ignore-installed -r requirements.txt
+          pip3 install -r requirements-pdf.txt
 
       - name: Add latest Fioctl docs
         run: |
@@ -47,6 +50,12 @@ jobs:
           mkdir out
           make MP_UPDATE_VERSION="$VERSION" OUTDIR=out SPHINXBUILD=sphinx-build html
 
+      - name: Zip HTML docs for the GitHub release
+        run: |
+          # Zipped before the next step renames out/html, so it unpacks to html/
+          cd out
+          zip -qr "v${VERSION}_docs.zip" html
+
       - name: prepare docs for upload and publish docs
         run: |
           mv out/html out/$VERSION
@@ -60,3 +69,16 @@ jobs:
           if [[ $TAG == $LATEST_TAG ]]; then
           gsutil -m rsync -d -r gs://docs.foundries.io/${VERSION} gs://docs.foundries.io/latest
           fi
+
+      - name: Build PDF
+        run: |
+          make MP_UPDATE_VERSION="$VERSION" OUTDIR=out SPHINXBUILD=sphinx-build simplepdf
+
+      - name: Attach PDF and HTML zip to the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "$TAG" \
+            "out/pdf/simplepdf/FoundriesFactory_${VERSION}.pdf" \
+            "out/v${VERSION}_docs.zip" \
+            --clobber --repo "$GITHUB_REPOSITORY"
