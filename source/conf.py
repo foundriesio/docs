@@ -444,20 +444,47 @@ redirects = {
 numfig = True
 
 # -- Single-page link fix -----------------------------------------------------
-# Sphinx 9 no longer rewrites cross-document links for the single-page
-# builders (singlehtml and simplepdf, the PDF builder), so they come out as
-# "#document-glossary/index#term-Factory". No such anchor exists in the
-# single page, so the links are dead in the browser and in the PDF. Keep only
-# the final anchor, as Sphinx 8's SingleFileHTMLBuilder.fix_refuris did.
+# Sphinx 9's single-page builders (singlehtml, simplepdf) emit cross-document
+# links as "#document-<doc>#<anchor>", which match no ID on the page.
+# Several pages can define one anchor ("fioctl"), so each later copy gets an
+# extra "<doc>/<anchor>" ID for its own page's links. The original ID stays
+# first because simplepdf numbers sections by it.
 
 def fix_single_page_refuris(app, doctree, docname):
     if app.builder.name not in ('singlehtml', 'simplepdf'):
         return
     from docutils import nodes
-    for ref in doctree.findall(nodes.reference):
+    from sphinx import addnodes
+
+    owners = {}   # anchor -> [(doc, element)] in page order
+    refs = []     # [(reference, doc)]
+    stack = [(doctree, docname)]
+    while stack:
+        node, doc = stack.pop()
+        if isinstance(node, addnodes.start_of_file):
+            doc = node['docname']
+        if isinstance(node, nodes.Element):
+            for anchor in node['ids']:
+                owners.setdefault(anchor, []).append((doc, node))
+            if isinstance(node, nodes.reference):
+                refs.append((node, doc))
+            stack.extend((child, doc) for child in reversed(node.children))
+
+    unique = {}   # (doc, anchor) -> ID unique on the page
+    for anchor, defs in owners.items():
+        for doc, node in defs[1:]:
+            unique[(doc, anchor)] = doc + '/' + anchor
+            node['ids'].append(doc + '/' + anchor)
+
+    for ref, doc in refs:
         refuri = ref.get('refuri', '')
-        if refuri.startswith('#') and refuri.count('#') > 1:
-            ref['refuri'] = refuri[refuri.rfind('#'):]
+        if refuri.startswith('#document-') and refuri.count('#') > 1:
+            target_doc, anchor = refuri[len('#document-'):].split('#', 1)
+            ref['refuri'] = '#' + unique.get((target_doc, anchor), anchor)
+        elif (doc, ref.get('refid')) in unique:
+            # same-page link to a repeated anchor
+            ref['refuri'] = '#' + unique[(doc, ref['refid'])]
+            del ref['refid']
 
 # In the PDF, a :download: link would point to the file in the local build
 # directory. Point it to the copy published with the same release on
