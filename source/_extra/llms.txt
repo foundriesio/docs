@@ -6,11 +6,9 @@ This is the technical documentation for the current stable release (v97), publis
 
 ## Getting Started
 
-- [Getting Started](https://docs.foundries.io/97/getting-started/index.html): Entry point describing the two onboarding paths — container-only Factories and Linux microPlatform (LmP) Factories.
-- [Getting Started With Container-Only Factories](https://docs.foundries.io/97/getting-started/gs-container-only.html): Onboarding for container-only Factories on any Arm64/x86 platform, using the Fioup update agent without OS image builds.
+- [Getting Started](https://docs.foundries.io/97/getting-started/index.html): Entry point describing the onboarding path for Linux microPlatform (LmP) Factories.
 - [Getting Started with the LmP](https://docs.foundries.io/97/getting-started/gs-lmp.html): Onboarding for Yocto/OSTree-based LmP Factories that produce immutable OS images with OTA updates.
 - [Installing Fioctl](https://docs.foundries.io/97/getting-started/install-fioctl/index.html): How to install Fioctl, the CLI tool for interacting with the Foundries.io REST API to manage tags, device config, OTA updates, and keys.
-- [Registering Your Device with Fioup](https://docs.foundries.io/97/getting-started/fioup-registration/index.html): Steps to install, register, and update a container-only device using the Fioup OTA client (Arm64/x86).
 - [Registering Your Device](https://docs.foundries.io/97/getting-started/register-device/index.html): Registering an LmP device with a Factory via the lmp-device-register tool and OAuth device-flow challenge.
 - [Flashing Your Device](https://docs.foundries.io/97/getting-started/flash-device/index.html): Prerequisites and procedure for flashing an LmP image onto a supported board (eMMC or microSD).
 - [Building and Deploying an Application](https://docs.foundries.io/97/getting-started/building-deploying-app/index.html): Cloning containers.git, enabling the shellhttpd example app, and pushing it to trigger Platform CI.
@@ -53,7 +51,6 @@ This is the technical documentation for the current stable release (v97), publis
 - [Factory Definition](https://docs.foundries.io/97/reference-manual/factory/factory-definition.html): The factory-config.yml file in ci-scripts.git that controls how CI handles a Factory.
 - [Software Bill of Materials](https://docs.foundries.io/97/reference-manual/factory/sboms.html): The SBOM feature declaring the software packages used to build a Target for compliance and inventory.
 - [API Access](https://docs.foundries.io/97/reference-manual/factory/api-access.html): Accessing FoundriesFactory APIs via OAuth2 application credentials or API tokens.
-- [Container-Only Factories](https://docs.foundries.io/97/reference-manual/factory/container-only-architecture.html): Managing fleets of Arm64 or x86 devices that run containers without the LmP.
 - [Linux microPlatform](https://docs.foundries.io/97/reference-manual/linux/linux.html): The OpenEmbedded/Yocto-based LmP software and hardware platform that forms a Factory's baseline software stack.
 - [Board Machine Names](https://docs.foundries.io/97/reference-manual/linux/linux-supported.html): The MACHINE values mapping supported development boards to the Factory Definition.
 - [Linux Kernel](https://docs.foundries.io/97/reference-manual/linux/linux-kernel.html): The unified Linux kernel source tree used by the LmP and its recipe location.
@@ -95,7 +92,6 @@ This is the technical documentation for the current stable release (v97), publis
 
 ## Optional
 
-- [Arduino UNO Q](https://docs.foundries.io/97/getting-started/arduino-uno-q/index.html): Hardware overview of the Arduino UNO Q board and how to use it with a container-only Factory.
 - [QEMU](https://docs.foundries.io/97/user-guide/qemu/qemu.html): Running Factory images under QEMU for arm, arm64, and x86_64.
 - [Configuring Automatic Git Mirroring](https://docs.foundries.io/97/user-guide/mirror-action/mirror-action.html): Mirroring external Git repositories (GitHub, Bitbucket) into Factory repos via tokens and pipelines.
 - [Working With Git Submodules](https://docs.foundries.io/97/user-guide/submodule/submodule.html): Adding an external Git repository as a submodule of a Factory repository.
