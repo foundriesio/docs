@@ -3,9 +3,12 @@
 Getting Started with the LmP
 ============================
 
-LmP based Factories are available if you want to use the Yocto Project and OSTree.
-These Factories produce immutable OS images as well as all the features of a container-only Factory.
-A paid subscription allows you to customize the base image and perform other advanced operations such as firmware updates and secure boot tooling.
+LmP-based Factories use the Yocto Project and OSTree to build immutable OS images for your devices,
+and deliver both OS and application updates.
+They also let you customize the base image and perform advanced operations,
+such as firmware updates and secure boot tooling.
+
+The following sections cover accessing your Factory, flashing your device, and registering it.
 
 .. toctree::
 

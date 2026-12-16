@@ -1,7 +1,7 @@
 FoundriesFactory_ Documentation
 ===============================
 
-The FoundriesFactory™ SaaS platform puts you in full control to simplify and reduce time to market for Linux based IoT and Edge devices on your choice of hardware, with lowered costs and code that remains yours.
+The FoundriesFactory™ SaaS platform builds, updates, and maintains Linux-based IoT and Edge devices on your choice of hardware, with code that remains yours.
 
 The platform provides a comprehensive tool set for building, testing, deploying,
 and maintaining updatable, security focused IoT and Edge products.
