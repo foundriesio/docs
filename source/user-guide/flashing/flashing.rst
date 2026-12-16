@@ -12,6 +12,5 @@ Select your board below to view flashing instructions.
    :maxdepth: 1
 
    rb3gen2
-   beagleboneblack
    raspberrypi
    x86
