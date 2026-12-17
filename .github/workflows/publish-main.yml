@@ -49,6 +49,11 @@ jobs:
           export RELEASE="$(echo $TAG | sed -r 's/^.{3}//')"
           echo "VERSION=$RELEASE" >> "$GITHUB_ENV"
 
+      - name: Create the search index
+        env:
+          MEILISEARCH_API_KEY: ${{ secrets.MEILISEARCH_ADMIN_KEY }}
+        run: scripts/create-search-index.sh "$VERSION"
+
       - name: Build docs
         run: |
           echo "Building docs $VERSION"
