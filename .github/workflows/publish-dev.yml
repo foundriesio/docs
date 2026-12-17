@@ -55,3 +55,8 @@ jobs:
           echo $BUCKET_CREDS > secret
           echo -e "secret\nY\nosf-prod\nN\n" | gsutil config -e
           gsutil -m rsync -d -r dev gs://docs.foundries.io/dev
+
+      - name: Rebuild the search index
+        env:
+          MEILISEARCH_API_KEY: ${{ secrets.MEILISEARCH_ADMIN_KEY }}
+        run: scripts/scrape-search.sh dev

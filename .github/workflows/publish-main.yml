@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: read
+    outputs:
+      published: ${{ steps.publish.outputs.published }}
     env:
       MEILISEARCH_INDEX_KEY: ${{ secrets.MEILISEARCH_INDEX_KEY }}
       MEILISEARCH_SEARCH_KEY: ${{ secrets.MEILISEARCH_SEARCH_KEY }}
@@ -54,6 +56,7 @@ jobs:
           make MP_UPDATE_VERSION="$VERSION" OUTDIR=out SPHINXBUILD=sphinx-build html
 
       - name: prepare docs for upload and publish docs
+        id: publish
         run: |
           mv out/html out/$VERSION
           cd out
@@ -81,6 +84,7 @@ jobs:
           gsutil cp /tmp/index.html gs://docs.foundries.io/index.html
 
           fi
+          echo "published=true" >> "$GITHUB_OUTPUT"
 
       - name: Build PDF
         run: |
@@ -130,3 +134,23 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release upload "$TAG" release-assets/* --clobber --repo "$GITHUB_REPOSITORY"
+
+  scrape-search:
+    name: rebuild the search index
+    needs: publish-stable
+    # Search follows the published site, even when a later step such as the PDF fails.
+    if: ${{ always() && needs.publish-stable.outputs.published == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      TAG: ${{ github.ref_name }}
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Rebuild the search index
+        env:
+          MEILISEARCH_HOST_URL: ${{ secrets.MEILISEARCH_HOST_URL }}
+          MEILISEARCH_API_KEY: ${{ secrets.MEILISEARCH_ADMIN_KEY }}
+        run: scripts/scrape-search.sh "${TAG:3}"
