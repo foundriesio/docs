@@ -6,7 +6,8 @@ on:
 jobs:
   publish-stable:
     name: publish docs/stable
-    runs-on: ubuntu-latest
+    # WeasyPrint segfaults with the Pango and HarfBuzz in Ubuntu 26.04.
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     env:
@@ -84,6 +85,9 @@ jobs:
       - name: Build PDF
         run: |
           make MP_UPDATE_VERSION="$VERSION" OUTDIR=out SPHINXBUILD=sphinx-build simplepdf
+          # sphinx-simplepdf reports success even when WeasyPrint crashes.
+          pdf="out/pdf/simplepdf/FoundriesFactory_${VERSION}.pdf"
+          [ -f "$pdf" ] || { echo "::error::$pdf was not built"; exit 1; }
 
       - name: Build offline HTML docs
         run: |
