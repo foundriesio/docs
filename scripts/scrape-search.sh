@@ -27,7 +27,7 @@ docker run --rm --dns 1.1.1.1 --dns 8.8.8.8 \
     -e MEILISEARCH_HOST_URL -e MEILISEARCH_API_KEY \
     -e RELEASE="$release" -e PYTHONUNBUFFERED=1 \
     -v "$repo/scraper.json:/scraper.json:ro" \
-    getmeili/docs-scraper:v0.12.12 \
+    getmeili/docs-scraper:v0.12.12@sha256:1de9f33272d53ed5ddcb9890bb0454d8ff227de76cd2c87e3d1bb84810e4e516 \
     sh -c 'sed -e "s/INDEX_VERSION/$RELEASE/" \
                -e "s#docs.foundries.io/RELEASE/#docs.foundries.io/$RELEASE/#" \
                /scraper.json > config.json &&
